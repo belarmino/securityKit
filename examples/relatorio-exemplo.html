@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relatório de segurança · Kit Seguro</title>
+<style>
+:root{--fg:#1d2430;--muted:#5b6575;--line:#e3e7ee;--bg:#f6f7f9;
+--hoje:#c62828;--hoje-bg:#fdecec;--semana:#c96a00;--semana-bg:#fff3e3;
+--mon:#55606e;--mon-bg:#eef1f5;--ok:#1b7f45}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+color:var(--fg);background:var(--bg)}
+main{max-width:1080px;margin:0 auto;padding:32px 20px 48px}
+header h1{margin:0 0 4px;font-size:26px}
+.meta{color:var(--muted);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;
+border-top:5px solid}
+.card .n{font-size:34px;font-weight:700;line-height:1.1}
+.card.hoje{border-top-color:var(--hoje)}.card.hoje .n{color:var(--hoje)}
+.card.semana{border-top-color:var(--semana)}.card.semana .n{color:var(--semana)}
+.card.monitorizar{border-top-color:var(--mon)}.card.monitorizar .n{color:var(--mon)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;
+margin:18px 0}
+.panel h2{margin:0 0 8px;font-size:19px}
+.advice{color:var(--muted);margin:0 0 12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+code{font:13px ui-monospace,Menlo,Consolas,monospace}
+.tag{display:inline-block;padding:1px 7px;border-radius:999px;font-size:12px;font-weight:600}
+.tag.kev{background:var(--hoje);color:#fff}
+.sev{font-weight:600}
+a{color:#1f5fbf}
+.empty{color:var(--ok);font-weight:600}
+.small{font-size:13px;color:var(--muted)}
+ul.todo{margin:6px 0 0;padding-left:20px}
+footer{margin-top:28px;font-size:12px;color:var(--muted)}
+@media(max-width:720px){.cards{grid-template-columns:1fr}
+table,thead,tbody,tr,td,th{display:block}thead{display:none}
+td{border:none;padding:2px 0}tr{border-bottom:1px solid var(--line);padding:8px 0}}
+@media print{body{background:#fff}.panel,.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Relatório de segurança</h1>
+<div class="meta">Organização de exemplo (dados de teste) · Gerado em 17/12/2026 11:07 · Analisado: <code>tests/fixtures/osv_sample.json</code> ·
+4 componente(s) verificados</div>
+</header>
+<div class="cards"><div class='card hoje'><div class='n'>2</div><div>🔴 Agir hoje</div></div><div class='card semana'><div class='n'>2</div><div>🟠 Esta semana</div></div><div class='card monitorizar'><div class='n'>1</div><div>⚪ Monitorizar</div></div></div>
+<section class="panel">
+<h2>O que fazer agora</h2>
+<ul class='todo'><li>Atualizar hoje: minimist, org.apache.logging.log4j:log4j-core.</li><li>Planear esta semana a correção de 2 vulnerabilidade(s) de gravidade alta ou desconhecida.</li><li>Incluir 1 item(ns) na próxima manutenção.</li><li>Voltar a correr esta análise depois das atualizações para confirmar.</li></ul>
+</section>
+<section class='panel'><h2>🔴 Agir hoje (2)</h2><p class='advice'>Vulnerabilidades já exploradas por atacantes ou de gravidade crítica. Atualize para a versão corrigida hoje. Se não for possível, isole o sistema ou desative a funcionalidade afetada e registe a exceção.</p><table><thead><tr><th>Componente</th><th>Vulnerabilidade</th><th>Gravidade</th><th>Exploração</th><th>Versão corrigida</th><th>Origem</th></tr></thead><tbody><tr><td><code>org.apache.logging.log4j:log4j-core</code><br><span class='small'>Maven · 2.14.1</span></td><td>Remote code injection in Log4j<br><span class='small'><a href="https://osv.dev/vulnerability/GHSA-jfh8-c2jp-5v3q" rel="noopener noreferrer">GHSA-jfh8-c2jp-5v3q</a> · CVE-2021-44228</span></td><td><span class="sev">Crítica</span> (10.0)</td><td><span class="tag kev">Explorada</span></td><td>2.15.0</td><td class='small'>exemplo-api/pom.xml</td></tr><tr><td><code>minimist</code><br><span class='small'>npm · 1.2.5</span></td><td>Prototype Pollution in minimist<br><span class='small'><a href="https://osv.dev/vulnerability/GHSA-xvch-5gv4-984h" rel="noopener noreferrer">GHSA-xvch-5gv4-984h</a> · CVE-2021-44906</span></td><td><span class="sev">Crítica</span> (9.8)</td><td>—</td><td>1.2.6</td><td class='small'>exemplo-web/package-lock.json</td></tr></tbody></table></section><section class='panel'><h2>🟠 Esta semana (2)</h2><p class='advice'>Gravidade alta, ou gravidade ainda desconhecida. Planeie a atualização para os próximos dias e confirme se o componente está exposto à internet.</p><table><thead><tr><th>Componente</th><th>Vulnerabilidade</th><th>Gravidade</th><th>Exploração</th><th>Versão corrigida</th><th>Origem</th></tr></thead><tbody><tr><td><code>lodash</code><br><span class='small'>npm · 4.17.15</span></td><td>Prototype Pollution in lodash<br><span class='small'><a href="https://osv.dev/vulnerability/GHSA-p6mc-m468-83gw" rel="noopener noreferrer">GHSA-p6mc-m468-83gw</a> · CVE-2020-8203</span></td><td><span class="sev">Alta</span> (7.4)</td><td>—</td><td>4.17.19</td><td class='small'>exemplo-web/package-lock.json</td></tr><tr><td><code>lodash</code><br><span class='small'>npm · 4.17.15</span></td><td>Command Injection in lodash<br><span class='small'><a href="https://osv.dev/vulnerability/GHSA-35jh-r3h4-6jhm" rel="noopener noreferrer">GHSA-35jh-r3h4-6jhm</a> · CVE-2021-23337</span></td><td><span class="sev">Alta</span> (7.2)</td><td>—</td><td>4.17.21</td><td class='small'>exemplo-web/package-lock.json</td></tr></tbody></table></section><section class='panel'><h2>⚪ Monitorizar (1)</h2><p class='advice'>Gravidade média ou baixa. Inclua na próxima manutenção programada e volte a verificar no próximo relatório.</p><table><thead><tr><th>Componente</th><th>Vulnerabilidade</th><th>Gravidade</th><th>Exploração</th><th>Versão corrigida</th><th>Origem</th></tr></thead><tbody><tr><td><code>lodash</code><br><span class='small'>npm · 4.17.15</span></td><td>Regular Expression Denial of Service (ReDoS) in lodash<br><span class='small'><a href="https://osv.dev/vulnerability/GHSA-29mw-wpgm-hmr9" rel="noopener noreferrer">GHSA-29mw-wpgm-hmr9</a> · CVE-2020-28500</span></td><td><span class="sev">Média</span> (5.3)</td><td>—</td><td>4.17.21</td><td class='small'>exemplo-web/package-lock.json</td></tr></tbody></table></section>
+<section class="panel">
+<h2>Como ler este relatório</h2>
+<p class="small">Catálogo de vulnerabilidades exploradas (CISA KEV): consultado. A gravidade vem das bases públicas OSV.dev e NVD (CVSS).
+<strong>Agir hoje</strong> = vulnerabilidade já explorada por atacantes ou crítica (CVSS ≥ 9);
+<strong>Esta semana</strong> = alta (CVSS 7–8,9) ou desconhecida;
+<strong>Monitorizar</strong> = média ou baixa.</p>
+<p class="small">Resultado importado de um ficheiro JSON do OSV-Scanner; esta execução não usou a rede para a análise.</p>
+<p class="small">Limitações: esta análise cobre as dependências declaradas e imagens de contentores.
+Não analisa configurações de servidores, equipamentos de rede nem código próprio, e não substitui
+uma auditoria de segurança.</p>
+</section>
+<footer>Kit Seguro 0.1.0 · software livre · baseado em OSV-Scanner e OSV.dev</footer>
+</main>
+</body>
+</html>

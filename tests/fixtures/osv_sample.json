@@ -1,0 +1,91 @@
+{
+  "_comment": "Test fixture in the OSV-Scanner v2 JSON layout. Hand-written for tests, based on public advisories; not the output of a real scan.",
+  "results": [
+    {
+      "source": { "path": "exemplo-web/package-lock.json", "type": "lockfile" },
+      "packages": [
+        {
+          "package": { "name": "lodash", "version": "4.17.15", "ecosystem": "npm" },
+          "vulnerabilities": [
+            {
+              "id": "GHSA-p6mc-m468-83gw",
+              "aliases": ["CVE-2020-8203"],
+              "summary": "Prototype Pollution in lodash",
+              "severity": [{ "type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:H" }],
+              "affected": [{ "package": { "ecosystem": "npm", "name": "lodash" },
+                "ranges": [{ "type": "SEMVER", "events": [{ "introduced": "3.7.0" }, { "fixed": "4.17.19" }] }] }],
+              "database_specific": { "severity": "HIGH" }
+            },
+            {
+              "id": "GHSA-35jh-r3h4-6jhm",
+              "aliases": ["CVE-2021-23337"],
+              "summary": "Command Injection in lodash",
+              "severity": [{ "type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H" }],
+              "affected": [{ "package": { "ecosystem": "npm", "name": "lodash" },
+                "ranges": [{ "type": "SEMVER", "events": [{ "introduced": "0" }, { "fixed": "4.17.21" }] }] }],
+              "database_specific": { "severity": "HIGH" }
+            },
+            {
+              "id": "GHSA-29mw-wpgm-hmr9",
+              "aliases": ["CVE-2020-28500"],
+              "summary": "Regular Expression Denial of Service (ReDoS) in lodash",
+              "severity": [{ "type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L" }],
+              "affected": [{ "package": { "ecosystem": "npm", "name": "lodash" },
+                "ranges": [{ "type": "SEMVER", "events": [{ "introduced": "4.0.0" }, { "fixed": "4.17.21" }] }] }],
+              "database_specific": { "severity": "MODERATE" }
+            }
+          ],
+          "groups": [
+            { "ids": ["GHSA-p6mc-m468-83gw"], "aliases": ["CVE-2020-8203", "GHSA-p6mc-m468-83gw"], "max_severity": "7.4" },
+            { "ids": ["GHSA-35jh-r3h4-6jhm"], "aliases": ["CVE-2021-23337", "GHSA-35jh-r3h4-6jhm"], "max_severity": "7.2" },
+            { "ids": ["GHSA-29mw-wpgm-hmr9"], "aliases": ["CVE-2020-28500", "GHSA-29mw-wpgm-hmr9"] }
+          ]
+        },
+        {
+          "package": { "name": "minimist", "version": "1.2.5", "ecosystem": "npm" },
+          "vulnerabilities": [
+            {
+              "id": "GHSA-xvch-5gv4-984h",
+              "aliases": ["CVE-2021-44906"],
+              "summary": "Prototype Pollution in minimist",
+              "severity": [{ "type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H" }],
+              "affected": [{ "package": { "ecosystem": "npm", "name": "minimist" },
+                "ranges": [{ "type": "SEMVER", "events": [{ "introduced": "1.0.0" }, { "fixed": "1.2.6" }] }] }],
+              "database_specific": { "severity": "CRITICAL" }
+            }
+          ],
+          "groups": [
+            { "ids": ["GHSA-xvch-5gv4-984h"], "aliases": ["CVE-2021-44906", "GHSA-xvch-5gv4-984h"], "max_severity": "9.8" }
+          ]
+        },
+        {
+          "package": { "name": "express", "version": "4.21.2", "ecosystem": "npm" },
+          "vulnerabilities": [],
+          "groups": []
+        }
+      ]
+    },
+    {
+      "source": { "path": "exemplo-api/pom.xml", "type": "lockfile" },
+      "packages": [
+        {
+          "package": { "name": "org.apache.logging.log4j:log4j-core", "version": "2.14.1", "ecosystem": "Maven" },
+          "vulnerabilities": [
+            {
+              "id": "GHSA-jfh8-c2jp-5v3q",
+              "aliases": ["CVE-2021-44228"],
+              "summary": "Remote code injection in Log4j",
+              "severity": [{ "type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H" }],
+              "affected": [{ "package": { "ecosystem": "Maven", "name": "org.apache.logging.log4j:log4j-core" },
+                "ranges": [{ "type": "ECOSYSTEM", "events": [{ "introduced": "2.13.0" }, { "fixed": "2.15.0" }] }] }],
+              "database_specific": { "severity": "CRITICAL" }
+            }
+          ],
+          "groups": [
+            { "ids": ["GHSA-jfh8-c2jp-5v3q"], "aliases": ["CVE-2021-44228", "GHSA-jfh8-c2jp-5v3q"], "max_severity": "10.0" }
+          ]
+        }
+      ]
+    }
+  ]
+}

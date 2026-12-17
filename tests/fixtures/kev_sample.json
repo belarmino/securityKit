@@ -1,0 +1,12 @@
+{
+  "_comment": "Minimal excerpt in the CISA KEV catalogue layout, for tests only. Use the real catalogue in production.",
+  "title": "CISA Catalog of Known Exploited Vulnerabilities (test excerpt)",
+  "vulnerabilities": [
+    {
+      "cveID": "CVE-2021-44228",
+      "vendorProject": "Apache",
+      "product": "Log4j2",
+      "vulnerabilityName": "Apache Log4j2 Remote Code Execution Vulnerability"
+    }
+  ]
+}

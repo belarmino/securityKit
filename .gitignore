@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+# Reports from real scans may describe real weaknesses: never commit them.
+relatorio-seguranca.html
+*.report.json
